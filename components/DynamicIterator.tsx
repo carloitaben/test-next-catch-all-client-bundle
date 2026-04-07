@@ -1,4 +1,3 @@
-"use client";
 import { lazy, ComponentType } from "react";
 
 type Props = {
@@ -10,6 +9,10 @@ type Props = {
 
 const cache = new Map<string, ComponentType>();
 
+// The cache ensures each name maps to a stable component reference. React uses
+// referential identity to track lazy components: a new reference on every
+// render is treated as a new component type, causing React to unmount and
+// remount it, which re-triggers the lazy load and creates an infinite loop.
 function getModule(name: string): ComponentType {
   if (!cache.has(name)) {
     cache.set(

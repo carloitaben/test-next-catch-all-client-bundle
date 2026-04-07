@@ -1,5 +1,5 @@
 "use client";
-import { lazy, Suspense, ComponentType } from "react";
+import { lazy, ComponentType } from "react";
 
 type Props = {
   items: {
@@ -12,7 +12,10 @@ const cache = new Map<string, ComponentType>();
 
 function getModule(name: string): ComponentType {
   if (!cache.has(name)) {
-    cache.set(name, lazy(() => import(`@/modules/${name}`)));
+    cache.set(
+      name,
+      lazy(() => import(`@/modules/${name}`)),
+    );
   }
   return cache.get(name) as ComponentType;
 }
@@ -25,9 +28,7 @@ export default function DynamicIterator({ items }: Props) {
         <div>
           {item.name}@${item.id}
         </div>
-        <Suspense fallback={null}>
-          <Module />
-        </Suspense>
+        <Module />
       </div>
     );
   });

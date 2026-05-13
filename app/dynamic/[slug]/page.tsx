@@ -21,7 +21,7 @@ const paramModuleMap = {
   "server-light": "ServerComponentLight",
   "server-heavy": "ServerComponentHeavy",
   "client-light": "ClientComponentLight",
-  "client-heavy": "ClientComponentLight",
+  "client-heavy": "ClientComponentHeavy",
 };
 
 export default async function Page(props: PageProps<"/dynamic/[slug]">) {
@@ -30,7 +30,9 @@ export default async function Page(props: PageProps<"/dynamic/[slug]">) {
     <DynamicIterator
       items={[
         {
-          name: paramModuleMap[params.slug as keyof typeof paramModuleMap],
+          name:
+            paramModuleMap[params.slug as keyof typeof paramModuleMap] ||
+            "ClientComponentHeavy",
           id: params.slug,
         },
       ]}
